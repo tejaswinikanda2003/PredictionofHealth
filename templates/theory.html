@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Prediction</title>
+  <!-- Jquery CDN -->
+  <script src="https://code.jquery.com/jquery-2.2.4.js"
+    integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
+
+  <!-- Font Awesome Link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Logo -->
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+</head>
+<body>
+  <!-- === Header start === -->
+  <header>
+    <a href="{{ url_for('theory') }}" class="logo">
+      <img src="{{ url_for('static', filename='logo2.png') }}" alt="Logo" title="Logo">
+    </a>
+    <div id="menu-bar" class="fas fa-hamburger"></div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="{{ url_for('theory') }}">Home</a></li>
+        <li><a href="{{ url_for('input_page') }}">Predict</a></li>
+        <li><a href="{{ url_for('logout') }}">logout</a></li>
+
+      </ul>
+    </nav>
+  </header>
+  <!-- === Header End === -->
+
+  <!-- === Main Content Container === -->
+  <div class="container">
+    <section class="home" id="home">
+      <div class="content">
+        <h3>Deep Learning Based Health Prediction System</h3>
+        <p>
+          This website is built with the motive to predict health condition based on input values and other factors.
+          Our system uses advanced machine learning models to assess risk levels.
+        </p>
+        <p>
+          Learn more about the theory behind our prediction system, then click the "Predict" link in the navigation above
+          to input your clinical data.
+        </p>
+      </div>
+      <div class="image">
+        <img src="{{ url_for('static', filename='home-image.jpeg') }}" alt="Home Image">
+      </div>
+    </section>
+  </div>
+  <!-- === Footer === -->
+  <div class="footer">
+    <p>&copy; 2025 Your Health prediction</p>
+  </div>
+
+  <!-- Jquery Link -->
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <title>RiskLevel Prediction Input</title>
+  <!-- Jquery CDN -->
+  <script src="https://code.jquery.com/jquery-2.2.4.js"
+    integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
+
+  <!-- Font Awesome Link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Logo -->
+  <link rel="icon" href="{{ url_for('static', filename='logo.png') }}">
+
+  <!-- Inline CSS for Flexbox Layout -->
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    /* Main content container grows to fill available space */
+    .container {
+      flex: 1;
+      padding-top: 10rem; /* Adjust for fixed header */
+      padding-left: 10%;
+      padding-right: 10%;
+      margin-bottom: 2rem;
+    }
+    /* Footer stays at the bottom */
+    .footer {
+      background-color: var(--red);
+      height: 80px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- === Header start === -->
+  <header>
+    <a href="{{ url_for('theory') }}" class="logo">
+      <img src="{{ url_for('static', filename='logo2.png') }}" alt="" title="Logo">
+    </a>
+    <br>
+    <div id="menu-bar" class="fas fa-hamburger"></div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="{{ url_for('theory') }}">Home</a></li>
+        <li><a href="{{ url_for('input_page') }}">Predict</a></li>
+          <li><a href="{{ url_for('logout') }}">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- === Header End === -->
+
+  <!-- === Main Content Container === -->
+  <div class="container">
+    <section class="form_section">
+      <center>
+        <h3 class="title">RiskLevel Prediction</h3>
+        <form action="{{ url_for('predict') }}" method="post">
+          <input class="form-input" type="number" name="sex" placeholder="Sex (0 for female, 1 for male)" min="0" max="1" step="1" required><br>
+          <input class="form-input" type="number" name="heart_rate" placeholder="Heart Rate" min="40" max="100" step="1" required><br>
+          <input class="form-input" type="number" name="blood_pressure" placeholder="Blood Pressure" min="90" max="180" step="1" required><br>
+          <input class="form-input" type="number" name="glucose_level" placeholder="Glucose Level" min="70" max="200" step="1" required><br>
+          <input class="form-input" type="number" name="cholesterol_level" placeholder="Cholesterol Level" min="170" max="240" step="1" required><br>
+          <input class="form-input" type="number" name="activity_level" placeholder="Activity Level" min="0" max="1" step="1" required><br>
+          <input class="form-input" type="number" name="sleep_duration" placeholder="Sleep Duration" min="0" max="10" step="0.1" required><br>
+          <input class="form-input" type="number" name="stress_level" placeholder="Stress Level" min="26" max="100" step="1" required><br>
+          <input type="submit" class="my-cta-button" value="Predict">
+        </form>
+      </center>
+    </section>
+  </div>
+
+  <!-- === Footer === -->
+  <div class="footer">
+    <p>&copy; 2025 Health Prediction</p>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>

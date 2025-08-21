@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Result</title>
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-2.2.4.js"
+    integrity="sha256-iT6Q9iMJYuQiMWNd9lDyBUStIq/8PuOW33aOqmvFpqI=" crossorigin="anonymous"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <!-- Inline CSS for Flexbox layout -->
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      flex: 1;
+      padding-top: 8rem;
+    }
+    .footer {
+      background-color: var(--red);
+      height: 80px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Optional: Additional styling for the precautions section */
+    .precautions {
+      margin-top: 1rem;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      background-color: #f8f8f8;
+      border-radius: 5px;
+    }
+    .precautions ul {
+      text-align: left;
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="{{ url_for('landing') }}" class="logo">
+      <img src="{{ url_for('static', filename='logo2.png') }}" alt="Logo" title="Logo">
+    </a>
+    <div id="menu-bar" class="fas fa-hamburger"></div>
+    <nav class="navbar">
+      <ul>
+        <li><a href="{{ url_for('landing') }}">Home</a></li>
+        <li><a href="{{ url_for('input_page') }}">Predict</a></li>
+        <li><a href="{{ url_for('logout') }}">logout</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- Main Content -->
+  <div class="container">
+    <section class="result_section">
+      <h3 class="result_heading">Prediction Result</h3>
+      <div class="result_row">
+        {% if prediction == 1 %}
+          <div class="suffer">SORRY!!! You are at risk. Please consult a doctor.</div>
+          <div class="precautions">
+            <p><strong>Precautions:</strong></p>
+            <ul>
+             <center><li>Maintain a balanced diet and exercise regularly.</li>
+              <li>Monitor your health parameters consistently.</li>
+              <li>Consider consulting a healthcare professional.</li> </center>
+            </ul>
+            <p>For more information and guidance, please visit
+              <a href="https://www.iffcotokio.co.in/health-insurance/improve-your-health" target="_blank">
+                Improve Your Health
+              </a>.
+            </p>
+
+          </div>
+        {% else %}
+          <div class="not_suffer">GREAT!!! You are healthy.</div>
+        {% endif %}
+      </div>
+      <div class="result_row">
+        <p>Prediction probability: {{ prob }}</p>
+      </div>
+      <div class="result_home">
+        <div class="return"><a href="{{ url_for('landing') }}">Home</a></div>
+      </div>
+    </section>
+  </div>
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2025 Health Prediction</p>
+  </div>
+</body>
+</html>
